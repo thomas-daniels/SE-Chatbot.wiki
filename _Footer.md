@@ -1,0 +1,1 @@
+Copyright (c) ProgramFOX, overactor, ArtOfCode 2015.
