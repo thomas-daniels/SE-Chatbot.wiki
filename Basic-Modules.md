@@ -41,3 +41,21 @@ Here's a breakdown of the arguments.
  *Optional, default: `None`.* By default, arguments are defined by spaces. You can override this by passing a method here that receives the command string and returns an array of command arguments.
 - **`aliases`**  
  *Optional, default: `None`.* This should be an array of alternative names the command can be called by. For example, the `>>stop` command could have `['terminate', 'end']` as its aliases.
+
+#### Command methods
+Every command needs a method to define what it does, that gets passed into the `Command` constructor. This method has a clear and consistent signature: it gets passed a set of arguments, and is expected to return a certain value.
+
+The method you define will be passed 5 arguments:
+
+- **`cmd`**  
+ This refers to the `Command` object for the command that's been called. This is provided so that you can access details about your command without having to store references or do magic-number wizardry to get the commands out of your array.
+- **`bot`**  
+ This is a `Chatbot` object, referring to the running chatbot. It contains all the information about the chatbot; look into the `/Chatbot.py` file for a complete synopsis of this class.
+- **`args`**  
+ The important one. This is an array containing the arguments for the command, which have either been split by space or by your custom method if you defined one.
+- **`msg`**  
+ This is a string, containing the message the command was detected in.
+- **`event`**  
+ This object contains details about the event that was generated when the message was sent. It contains details such as timestamp, and user (found in `event.user`).
+
+Your method should return a string, which will be the message that gets pinged back to the user as the result of the command.
